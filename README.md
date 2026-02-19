@@ -1,48 +1,36 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM).
+# Tugas 2 - Pengembangan Aplikasi Mobile
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
-
-* [/iosApp](./iosApp/iosApp) contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
-
-### Build and Run Android Application
-
-To build and run the development version of the Android app, use the run configuration from the run widget
-in your IDE’s toolbar or build it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:assembleDebug
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:assembleDebug
-  ```
-
-### Build and Run Desktop (JVM) Application
-
-To build and run the development version of the desktop app, use the run configuration from the run widget
-in your IDE’s toolbar or run it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:run
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:run
-  ```
-
-### Build and Run iOS Application
-
-To build and run the development version of the iOS app, use the run configuration from the run widget
-in your IDE’s toolbar or open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+Repositori ini berisi implementasi **News Feed Simulator** sebagai bagian dari praktikum pertemuan kedua mata kuliah Pengembangan Aplikasi Mobile (IF25-22017). Fokus utama tugas ini adalah penerapan pemrograman asynchronous menggunakan **Kotlin Coroutines** dan **Kotlin Flow**.
 
 ---
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+## Identitas Mahasiswa
+* **Nama:** Refi Ikhsanti 
+* **NIM:** 123140126
+* **Program Studi:** Teknik Informatika
+
+---
+
+## Fitur Utama (News Feed Simulator)
+Berdasarkan modul praktikum, aplikasi ini telah mengimplementasikan:
+
+1.  **Asynchronous News Flow**: Mensimulasikan data berita baru yang muncul secara otomatis setiap 2 detik menggunakan `flow { ... }` builder.
+2.  **Data Transformation (Operators)**: 
+    * **Filtering**: Menyaring berita sehingga hanya menampilkan kategori tertentu (contoh: "ITERA") menggunakan operator `.filter`.
+    * **Mapping**: Mengubah judul berita menjadi format UPPERCASE menggunakan operator `.map`.
+3.  **State Management (StateFlow)**: Menggunakan `MutableStateFlow` untuk melacak dan menampilkan jumlah berita yang sudah dibaca oleh pengguna secara real-time.
+4.  **Structured Concurrency**: Menggunakan `LaunchedEffect` dan `Coroutines` untuk menjalankan proses pengumpulan data (*collecting*) tanpa memblokir UI Thread agar aplikasi tetap responsif.
+
+---
+
+## Screenshot Aplikasi
+
+<img width="1920" height="1080" alt="Screenshot 2026-02-19 224547" src="https://github.com/user-attachments/assets/2704021a-e90b-48c4-a079-ac3b22600973" />
+
+---
+
+## Cara Menjalankan Proyek
+1.  Clone repositori ini.
+2.  Buka di **Android Studio Ladybug** atau versi terbaru.
+3.  Pastikan library `kotlinx-coroutines-core` sudah tersinkronisasi di `build.gradle.kts`.
+4.  Pilih konfigurasi `composeApp` untuk Android atau `composeApp [jvm]` untuk Desktop, lalu klik **Run**.
